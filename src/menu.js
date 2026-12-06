@@ -1,6 +1,8 @@
 'use strict';
 (() => {
  const lang=document.documentElement.lang;
+ const clearTopHash=()=>{if(location.hash)history.replaceState(history.state,'',location.pathname+location.search)};
+ if(location.hash==='#top')clearTopHash();
  try {
   if(location.pathname==='/'&&!new URLSearchParams(location.search).has('lang')){
    const saved=localStorage.getItem('claudia-menu-lang'), preferred=['en','cs','fr'].includes(saved)?saved:(navigator.language||'en').toLowerCase().split('-')[0];
@@ -26,6 +28,10 @@
  }
  panel.hidden=false;input.addEventListener('input',filter);clear.addEventListener('click',()=>{input.value='';filter();input.focus()});
  const top=document.getElementById('topBtn'),show=()=>top.classList.toggle('show',scrollY>520);show();addEventListener('scroll',show,{passive:true});
+ [document.querySelector('.brand'),top].forEach(a=>a.addEventListener('click',event=>{
+  if(event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+  event.preventDefault();clearTopHash();window.scrollTo({top:0});
+ }));
  const dialog=document.getElementById('photo-dialog'),title=document.getElementById('photo-title'),image=document.getElementById('photo-image'),error=document.getElementById('photo-error');
  let opener=null;
  document.querySelectorAll('.photo-link').forEach(a=>{
