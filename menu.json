@@ -1,0 +1,681 @@
+{
+  "business": {
+    "name": "Claudia Coffee",
+    "address": "Vítězná 126/1, Malá Strana, 150 00 Praha",
+    "telephone": "+420720314651",
+    "telephoneDisplay": "+420 720 314 651",
+    "instagram": "https://www.instagram.com/claudia.coffee/",
+    "maps": "https://www.google.com/maps/search/?api=1&query=Claudia+Coffee+Vitezna+126%2F1+Prague",
+    "hours": [
+      {
+        "days": [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday"
+        ],
+        "opens": "11:00",
+        "closes": "19:00"
+      },
+      {
+        "days": [
+          "Friday"
+        ],
+        "opens": "11:00",
+        "closes": "19:30"
+      },
+      {
+        "days": [
+          "Saturday"
+        ],
+        "opens": "10:00",
+        "closes": "19:30"
+      },
+      {
+        "days": [
+          "Sunday"
+        ],
+        "opens": "10:00",
+        "closes": "18:00"
+      }
+    ]
+  },
+  "season": "autumn",
+  "coffee": {
+    "groups": [
+      [
+        "classics",
+        [
+          {
+            "n": "Espresso",
+            "p": "70 CZK"
+          },
+          {
+            "n": {
+              "en": "Double Espresso",
+              "cs": "Dvojité espresso",
+              "fr": "Double espresso"
+            },
+            "p": "85 CZK"
+          },
+          {
+            "n": "Americano",
+            "p": "80 CZK"
+          },
+          {
+            "n": "Cappuccino",
+            "p": "90 CZK"
+          },
+          {
+            "n": "Flat White",
+            "p": "98 CZK"
+          },
+          {
+            "n": "Caffè Latte",
+            "p": "95 CZK"
+          }
+        ]
+      ],
+      [
+        "signature",
+        [
+          {
+            "n": "Pumpkin Spice Latte",
+            "p": "115 CZK"
+          },
+          {
+            "n": "Biscoff Latte",
+            "p": "115 CZK"
+          },
+          {
+            "n": {
+              "en": "Peanut Butter Latte",
+              "cs": "Latte s arašídovým máslem",
+              "fr": "Latte au beurre de cacahuète"
+            },
+            "p": "115 CZK"
+          },
+          {
+            "n": {
+              "en": "Baileys Coffee",
+              "cs": "Káva s Baileys",
+              "fr": "Café au Baileys"
+            },
+            "p": "145 CZK",
+            "note": "contains"
+          },
+          {
+            "n": {
+              "en": "Amaretto Coffee",
+              "cs": "Káva s amarettem",
+              "fr": "Café à l’amaretto"
+            },
+            "p": "145 CZK",
+            "note": "contains"
+          },
+          {
+            "n": {
+              "en": "Ube Coffee",
+              "cs": "Káva s ube",
+              "fr": "Café à l’ube"
+            },
+            "p": "145 CZK"
+          }
+        ]
+      ],
+      [
+        "cold",
+        [
+          {
+            "n": {
+              "en": "Iced Latte",
+              "cs": "Ledové latte",
+              "fr": "Latte glacé"
+            },
+            "p": null
+          },
+          {
+            "n": "Espresso Tonic",
+            "p": null
+          },
+          {
+            "n": "Affogato",
+            "p": null
+          }
+        ]
+      ]
+    ],
+    "extras": [
+      {
+        "n": {
+          "en": "Flavoured Syrup",
+          "cs": "Ochucený sirup",
+          "fr": "Sirop aromatisé"
+        },
+        "p": "+15 CZK",
+        "sub": {
+          "en": "Vanilla / Caramel / Chocolate / Pumpkin Spice",
+          "cs": "Vanilka / Karamel / Čokoláda / Pumpkin Spice",
+          "fr": "Vanille / Caramel / Chocolat / Pumpkin Spice"
+        }
+      },
+      {
+        "n": {
+          "en": "Extra Espresso Shot",
+          "cs": "Extra dávka espressa",
+          "fr": "Dose d’espresso supplémentaire"
+        },
+        "p": "+40 CZK"
+      },
+      {
+        "n": {
+          "en": "Alternative Milk",
+          "cs": "Alternativní mléko",
+          "fr": "Alternative au lait"
+        },
+        "p": "+20 CZK"
+      },
+      {
+        "n": {
+          "en": "Extra Milk",
+          "cs": "Mléko navíc",
+          "fr": "Supplément de lait"
+        },
+        "p": "+8 CZK"
+      },
+      {
+        "n": {
+          "en": "Whipped Cream",
+          "cs": "Šlehačka",
+          "fr": "Crème fouettée"
+        },
+        "p": "+28 CZK"
+      }
+    ]
+  },
+  "menu": [
+    {
+      "id": "coffee",
+      "type": "coffee"
+    },
+    {
+      "id": "matcha",
+      "items": [
+        {
+          "n": "Tiger Spice Chai Latte",
+          "p": "95 CZK"
+        },
+        {
+          "n": "Black Sense Chai Latte",
+          "p": "110 CZK"
+        },
+        {
+          "n": {
+            "en": "Dirty Chai Latte",
+            "cs": "Dirty Chai Latte",
+            "fr": "Dirty chaï"
+          },
+          "p": "120 CZK"
+        },
+        {
+          "n": "Matcha Latte",
+          "p": "145 CZK"
+        },
+        {
+          "n": {
+            "en": "Mango Matcha",
+            "cs": "Mangová matcha",
+            "fr": "Matcha à la mangue"
+          },
+          "p": "155 CZK"
+        },
+        {
+          "n": {
+            "en": "Strawberry Matcha",
+            "cs": "Jahodová matcha",
+            "fr": "Matcha à la fraise"
+          },
+          "p": "155 CZK"
+        },
+        {
+          "n": "Butterfly Pea Latte / Blue Latte",
+          "p": "120 CZK"
+        },
+        {
+          "n": "Pink Superfood Latte",
+          "p": "120 CZK"
+        },
+        {
+          "n": "Ube Latte",
+          "p": "140 CZK"
+        },
+        {
+          "n": {
+            "en": "Mint Tea",
+            "cs": "Mátový čaj",
+            "fr": "Thé à la menthe"
+          },
+          "p": "95 CZK"
+        }
+      ]
+    },
+    {
+      "id": "chocolate",
+      "items": [
+        {
+          "n": {
+            "en": "Scottish Sea Salt Chocolate",
+            "cs": "Skotská horká čokoláda s mořskou solí",
+            "fr": "Chocolat chaud écossais au sel marin"
+          },
+          "p": "110 CZK"
+        },
+        {
+          "n": {
+            "en": "Italian Hot Chocolate",
+            "cs": "Italská horká čokoláda",
+            "fr": "Chocolat chaud italien"
+          },
+          "p": "120 CZK",
+          "sub": {
+            "en": "Extra thick and creamy.",
+            "cs": "Extra hustá a krémová.",
+            "fr": "Très épais et crémeux."
+          }
+        },
+        {
+          "n": {
+            "en": "Whipped Cream",
+            "cs": "Šlehačka",
+            "fr": "Crème fouettée"
+          },
+          "p": "+28 CZK"
+        }
+      ]
+    },
+    {
+      "id": "seasonal",
+      "type": "seasonal",
+      "items": [
+        {
+          "n": {
+            "en": "Pear & Cinnamon",
+            "cs": "Hruška & skořice",
+            "fr": "Poire & cannelle"
+          },
+          "p": "125 CZK"
+        },
+        {
+          "n": {
+            "en": "Blackcurrant",
+            "cs": "Černý rybíz",
+            "fr": "Cassis"
+          },
+          "p": "135 CZK"
+        },
+        {
+          "n": {
+            "en": "Apricot & Cinnamon",
+            "cs": "Meruňka & skořice",
+            "fr": "Abricot & cannelle"
+          },
+          "p": "125 CZK"
+        },
+        {
+          "n": {
+            "en": "Mango & Apricot",
+            "cs": "Mango & meruňka",
+            "fr": "Mangue & abricot"
+          },
+          "p": "135 CZK"
+        },
+        {
+          "n": {
+            "en": "Ginger",
+            "cs": "Zázvor",
+            "fr": "Gingembre"
+          },
+          "p": "135 CZK"
+        },
+        {
+          "n": {
+            "en": "Lemon",
+            "cs": "Citron",
+            "fr": "Citron"
+          },
+          "p": "135 CZK"
+        }
+      ],
+      "summer": [
+        {
+          "n": {
+            "en": "Strawberry & Mint",
+            "cs": "Jahoda & máta",
+            "fr": "Fraise & menthe"
+          },
+          "p": "135 CZK"
+        },
+        {
+          "n": {
+            "en": "Raspberry & Basil",
+            "cs": "Malina & bazalka",
+            "fr": "Framboise & basilic"
+          },
+          "p": "135 CZK"
+        },
+        {
+          "n": {
+            "en": "Apricot & Basil",
+            "cs": "Meruňka & bazalka",
+            "fr": "Abricot & basilic"
+          },
+          "p": "135 CZK"
+        },
+        {
+          "n": {
+            "en": "Mango & Passion Fruit",
+            "cs": "Mango & maracuja",
+            "fr": "Mangue & fruit de la passion"
+          },
+          "p": "135 CZK"
+        },
+        {
+          "n": {
+            "en": "Mango & Cinnamon",
+            "cs": "Mango & skořice",
+            "fr": "Mangue & cannelle"
+          },
+          "p": "135 CZK"
+        }
+      ]
+    },
+    {
+      "id": "cocktails",
+      "items": [
+        {
+          "n": "Aperol Spritz",
+          "p": "179 CZK"
+        },
+        {
+          "n": "Hugo Spritz",
+          "p": "169 CZK"
+        },
+        {
+          "n": "Campari Spritz",
+          "p": "190 CZK"
+        },
+        {
+          "n": "Passion Vodka",
+          "p": "175 CZK"
+        },
+        {
+          "n": "Espresso Martini",
+          "p": "190 CZK"
+        },
+        {
+          "n": "Toll House Sunset",
+          "p": "195 CZK"
+        },
+        {
+          "n": "Caipirinha",
+          "p": "190 CZK"
+        },
+        {
+          "n": "Skinny Bitch",
+          "p": "179 CZK"
+        },
+        {
+          "n": "Gin Fizz",
+          "p": "180 CZK"
+        },
+        {
+          "n": "Gin & Tonic",
+          "p": "175 CZK"
+        },
+        {
+          "n": "Gin & Soda",
+          "p": "145 CZK"
+        },
+        {
+          "n": "Mojito",
+          "p": "155 CZK"
+        },
+        {
+          "n": {
+            "en": "Virgin Mojito",
+            "cs": "Nealkoholické mojito",
+            "fr": "Mojito sans alcool"
+          },
+          "p": "120 CZK",
+          "note": "alcoholFree"
+        }
+      ]
+    },
+    {
+      "id": "soft-drinks",
+      "items": [
+        {
+          "n": {
+            "en": "Schweppes Tonic 0.5 l",
+            "cs": "Schweppes Tonic 0,5 l",
+            "fr": "Schweppes Tonic 0,5 l"
+          },
+          "p": "50 CZK"
+        },
+        {
+          "n": {
+            "en": "Pink Tonic",
+            "cs": "Růžový tonic",
+            "fr": "Tonic rose"
+          },
+          "p": "50 CZK"
+        },
+        {
+          "n": {
+            "en": "Aquila Still Water 0.5 l",
+            "cs": "Aquila neperlivá voda 0,5 l",
+            "fr": "Aquila eau plate 0,5 l"
+          },
+          "p": "50 CZK"
+        },
+        {
+          "n": {
+            "en": "Aquila Lightly Sparkling Water 0.5 l",
+            "cs": "Aquila jemně perlivá voda 0,5 l",
+            "fr": "Aquila eau légèrement pétillante 0,5 l"
+          },
+          "p": "50 CZK"
+        },
+        {
+          "n": {
+            "en": "Mattoni Sparkling Water 0.5 l",
+            "cs": "Mattoni perlivá voda 0,5 l",
+            "fr": "Mattoni eau pétillante 0,5 l"
+          },
+          "p": "50 CZK"
+        },
+        {
+          "n": {
+            "en": "Magnesia Focus 0.7 l",
+            "cs": "Magnesia Focus 0,7 l",
+            "fr": "Magnesia Focus 0,7 l"
+          },
+          "p": "75 CZK"
+        },
+        {
+          "n": {
+            "en": "Magnesia Revital 0.7 l",
+            "cs": "Magnesia Revital 0,7 l",
+            "fr": "Magnesia Revital 0,7 l"
+          },
+          "p": "75 CZK"
+        },
+        {
+          "n": {
+            "en": "Magnesia Boost 0.7 l",
+            "cs": "Magnesia Boost 0,7 l",
+            "fr": "Magnesia Boost 0,7 l"
+          },
+          "p": "75 CZK"
+        },
+        {
+          "n": {
+            "en": "Magnesia Antistress 0.7 l",
+            "cs": "Magnesia Antistress 0,7 l",
+            "fr": "Magnesia Antistress 0,7 l"
+          },
+          "p": "75 CZK"
+        },
+        {
+          "n": "Mattoni Imuno",
+          "p": "75 CZK"
+        },
+        {
+          "n": {
+            "en": "Pepsi 0.5 l",
+            "cs": "Pepsi 0,5 l",
+            "fr": "Pepsi 0,5 l"
+          },
+          "p": "50 CZK"
+        },
+        {
+          "n": {
+            "en": "Pepsi Zero 0.5 l",
+            "cs": "Pepsi Zero 0,5 l",
+            "fr": "Pepsi Zero 0,5 l"
+          },
+          "p": "50 CZK"
+        },
+        {
+          "n": {
+            "en": "Mirinda 0.5 l",
+            "cs": "Mirinda 0,5 l",
+            "fr": "Mirinda 0,5 l"
+          },
+          "p": "50 CZK"
+        },
+        {
+          "n": "Lipton Ice Tea",
+          "p": "50 CZK"
+        },
+        {
+          "n": "Red Bull",
+          "p": "70 CZK"
+        }
+      ]
+    },
+    {
+      "id": "beer-wine-spirits",
+      "items": [
+        {
+          "n": {
+            "en": "Pilsner Urquell 0.3 l",
+            "cs": "Pilsner Urquell 0,3 l",
+            "fr": "Pilsner Urquell 0,3 l"
+          },
+          "p": "65 CZK"
+        },
+        {
+          "n": {
+            "en": "Pilsner Urquell 0.5 l",
+            "cs": "Pilsner Urquell 0,5 l",
+            "fr": "Pilsner Urquell 0,5 l"
+          },
+          "p": "85 CZK"
+        },
+        {
+          "n": {
+            "en": "Prosecco 0.2 l",
+            "cs": "Prosecco 0,2 l",
+            "fr": "Prosecco 0,2 l"
+          },
+          "p": "150 CZK"
+        },
+        {
+          "n": {
+            "en": "Prosecco 0.7 l",
+            "cs": "Prosecco 0,7 l",
+            "fr": "Prosecco 0,7 l"
+          },
+          "p": "250 CZK"
+        },
+        {
+          "n": {
+            "en": "Bohemia Sekt 0.2 l",
+            "cs": "Bohemia Sekt 0,2 l",
+            "fr": "Bohemia Sekt 0,2 l"
+          },
+          "p": "95 CZK"
+        },
+        {
+          "n": {
+            "en": "Mulled Wine",
+            "cs": "Svařené víno",
+            "fr": "Vin chaud"
+          },
+          "p": "105 CZK"
+        },
+        {
+          "n": {
+            "en": "Large Mulled Wine",
+            "cs": "Svařené víno (velké)",
+            "fr": "Vin chaud (grand)"
+          },
+          "p": "125 CZK"
+        },
+        {
+          "n": "Grog",
+          "p": "95 CZK"
+        },
+        {
+          "n": "Aperol",
+          "p": "70 CZK"
+        },
+        {
+          "n": "Captain Morgan Spiced",
+          "p": "75 CZK"
+        },
+        {
+          "n": "Jack Daniel’s",
+          "p": "115 CZK"
+        },
+        {
+          "n": "Becherovka",
+          "p": "115 CZK"
+        },
+        {
+          "n": "Vodka",
+          "p": "115 CZK"
+        },
+        {
+          "n": "Jim Beam",
+          "p": "75 CZK"
+        },
+        {
+          "n": "Božkov",
+          "p": "70 CZK"
+        },
+        {
+          "n": "Havana Club",
+          "p": "115 CZK"
+        },
+        {
+          "n": "Gordon’s Gin",
+          "p": "120 CZK"
+        },
+        {
+          "n": "Amaretto",
+          "p": "115 CZK"
+        },
+        {
+          "n": "Limoncello",
+          "p": "115 CZK"
+        },
+        {
+          "n": "Baileys",
+          "p": null
+        }
+      ]
+    }
+  ]
+}

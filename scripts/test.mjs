@@ -1,0 +1,35 @@
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import {renderPage,escape} from '../src/render.mjs';
+import {translations} from '../translations.js';
+import {PRODUCT_PHOTOS} from '../photos.js';
+const data=JSON.parse(await readFile(new URL('../menu.json',import.meta.url),'utf8'));
+const rows=[data.coffee.groups.flatMap(g=>g[1]).concat(data.coffee.extras),...data.menu.slice(1).map(s=>s.items)];
+const expected=[[70,85,80,90,98,95,115,115,115,145,145,145,null,null,null,15,40,20,8,28],[95,110,120,145,155,155,120,120,140,95],[110,120,28],[125,135,125,135,135,135],[179,169,190,175,190,195,190,179,180,175,145,155,120],[50,50,50,50,50,75,75,75,75,75,50,50,50,50,70],[65,85,150,250,95,105,125,95,70,75,115,115,115,75,70,115,120,115,115,null]];
+assert.deepEqual(rows.map(a=>a.map(x=>x.p===null?null:parseInt(x.p,10))),expected);
+assert.equal(data.menu.length,7);
+assert.equal(rows.flat().length,87);
+assert.equal(rows.flat().filter(x=>x.p===null).length,4);
+assert.equal(data.menu.find(s=>s.type==='seasonal').summer.length,5);
+for(const lang of ['en','cs','fr']){
+ const html=renderPage(data,translations,PRODUCT_PHOTOS,lang);
+ assert.equal((html.match(/data-search="/g)||[]).length,87);
+ assert.equal((html.match(/data-section="/g)||[]).length,7);
+ assert.equal((html.match(/class="tbc"/g)||[]).length,4);
+ assert.equal(html.includes('claudiacoffee.vercel.app'),false);
+ assert.equal(html.includes('undefined'),false);
+ assert.ok(html.includes('href="/assets/logo.svg"'));
+ assert.ok(html.includes('tel:+420720314651'));
+ assert.ok(html.includes(escape(translations[lang].contains)));
+ assert.ok(html.includes(escape(translations[lang].alcoholFree)));
+ assert.ok(html.includes('hreflang="x-default"'));
+ assert.equal((html.match(/aria-current="page"/g)||[]).length,1);
+ const withPhoto=renderPage(data,translations,{'Cappuccino':'/assets/photos/cappuccino.webp'},lang);
+ assert.equal((withPhoto.match(/class="product-photo"/g)||[]).length,1);
+ assert.ok(withPhoto.includes('data-photo="/assets/photos/cappuccino.webp"'));
+ const invalidPhoto=renderPage(data,translations,{'Cappuccino':'javascript:alert(1)'},lang);
+ assert.ok(!invalidPhoto.includes('javascript:alert'));
+ const summer=renderPage({...data,season:'spring'},translations,{},lang);
+ assert.equal((summer.match(/data-search="/g)||[]).length,86);
+}
+console.log('Passed: 7 categories, prices, 87 active entries, 5 spring items, 4 pending prices, all 3 languages, alcohol notes, optional photos, seasonal toggle and independent links.');
