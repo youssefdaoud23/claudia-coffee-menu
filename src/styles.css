@@ -65,3 +65,6 @@ html[lang=cs] .hero h1,html[lang=fr] .hero h1{font-size:clamp(2.4rem,9.5vw,4.7re
 }
 @media(max-width:360px){.topbar{flex-wrap:wrap;justify-content:space-between}.brand-name{font-size:1rem}.section{padding-inline:13px}.group{padding:12px}.row{gap:8px}.photo-link{flex-basis:48px}.product-photo{width:48px;height:48px;flex-basis:48px}.search-controls{flex-wrap:wrap}}
 @media print{html{scroll-padding:0}.search-panel,.skip,.photo-link,.top,.photo-dialog{display:none!important}.section,.section.seasonal,.footer-card{background:white!important;color:#22160f!important}.section *, .footer-card *{color:#22160f!important}.section-head{break-after:avoid}.row{break-inside:avoid}.footer-card{display:block}.opening{margin-top:16px}.sheet{overflow:visible}}
+
+/* Safe default offsets on narrow screens even when JS is unavailable. */
+@media(max-width:360px){:root{--sticky-offset:132px;--anchor-offset:203px}}

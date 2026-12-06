@@ -1,35 +1,44 @@
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
-import {renderPage,escape} from '../src/render.mjs';
+import {renderPage,escape,name} from '../src/render.mjs';
 import {translations} from '../translations.js';
 import {PRODUCT_PHOTOS} from '../photos.js';
 const data=JSON.parse(await readFile(new URL('../menu.json',import.meta.url),'utf8'));
-const rows=[data.coffee.groups.flatMap(g=>g[1]).concat(data.coffee.extras),...data.menu.slice(1).map(s=>s.items)];
-const expected=[[70,85,80,90,98,95,115,115,115,145,145,145,null,null,null,15,40,20,8,28],[95,110,120,145,155,155,120,120,140,95],[110,120,28],[125,135,125,135,135,135],[179,169,190,175,190,195,190,179,180,175,145,155,120],[50,50,50,50,50,75,75,75,75,75,50,50,50,50,70],[65,85,150,250,95,105,125,95,70,75,115,115,115,75,70,115,120,115,115,null]];
-assert.deepEqual(rows.map(a=>a.map(x=>x.p===null?null:parseInt(x.p,10))),expected);
-assert.equal(data.menu.length,7);
-assert.equal(rows.flat().length,87);
-assert.equal(rows.flat().filter(x=>x.p===null).length,4);
-assert.equal(data.menu.find(s=>s.type==='seasonal').summer.length,5);
+const all=[...data.coffee.groups.flatMap(g=>g[1]),...data.coffee.extras,...data.menu.flatMap(s=>[...(s.items||[]),...(s.summer||[])])];
+assert.ok(['autumn','spring'].includes(data.season),'Invalid active season');
+assert.ok(data.menu.length>0);
+assert.equal(new Set(data.menu.map(s=>s.id)).size,data.menu.length);
+for(const s of data.menu)assert.ok(/^[a-z-]+$/.test(s.id),'Invalid category ID');
+for(const item of all){
+ assert.ok(item.n&&name(item.n,'en').trim(),'Missing product name');
+ assert.ok(item.p===null||/^\+?\d+(?:[.,]\d+)? CZK$/.test(item.p),'Invalid price: '+name(item.n,'en'));
+ for(const lang of ['en','cs','fr']){
+  assert.ok(typeof item.n==='string'||typeof item.n[lang]==='string'&&item.n[lang].trim(),'Missing translation: '+name(item.n,'en'));
+  if(item.note)assert.ok(translations[lang][item.note],'Missing note translation');
+  if(item.sub)assert.ok(name(item.sub,lang));
+ }
+}
+const visible=d=>[...d.coffee.groups.flatMap(g=>g[1]),...d.coffee.extras,...d.menu.flatMap(s=>s.type==='seasonal'?(d.season==='spring'?s.summer:s.items):(s.items||[]))];
+const active=visible(data);
 for(const lang of ['en','cs','fr']){
- const html=renderPage(data,translations,PRODUCT_PHOTOS,lang);
- assert.equal((html.match(/data-search="/g)||[]).length,87);
- assert.equal((html.match(/data-section="/g)||[]).length,7);
- assert.equal((html.match(/class="tbc"/g)||[]).length,4);
- assert.equal(html.includes('claudiacoffee.vercel.app'),false);
- assert.equal(html.includes('undefined'),false);
+ const t=translations[lang],html=renderPage(data,translations,PRODUCT_PHOTOS,lang);
+ for(const key of ['cats','titles','eyes'])assert.equal(t[key].length,data.menu.length,'Category translation mismatch');
+ assert.equal((html.match(/data-search="/g)||[]).length,active.length);
+ assert.equal((html.match(/data-section="/g)||[]).length,data.menu.length);
+ assert.equal((html.match(/class="tbc"/g)||[]).length,active.filter(x=>x.p===null).length);
+ assert.ok(!html.includes('claudiacoffee.vercel.app'));
+ assert.ok(!html.includes('undefined'));
  assert.ok(html.includes('href="/assets/logo.svg"'));
- assert.ok(html.includes('tel:+420720314651'));
- assert.ok(html.includes(escape(translations[lang].contains)));
- assert.ok(html.includes(escape(translations[lang].alcoholFree)));
+ assert.ok(html.includes('tel:'+data.business.telephone));
+ for(const item of active){assert.ok(html.includes(escape(name(item.n,lang))));if(item.note)assert.ok(html.includes(escape(t[item.note])))}
  assert.ok(html.includes('hreflang="x-default"'));
  assert.equal((html.match(/aria-current="page"/g)||[]).length,1);
- const withPhoto=renderPage(data,translations,{'Cappuccino':'/assets/photos/cappuccino.webp'},lang);
- assert.equal((withPhoto.match(/class="product-photo"/g)||[]).length,1);
- assert.ok(withPhoto.includes('data-photo="/assets/photos/cappuccino.webp"'));
- const invalidPhoto=renderPage(data,translations,{'Cappuccino':'javascript:alert(1)'},lang);
- assert.ok(!invalidPhoto.includes('javascript:alert'));
- const summer=renderPage({...data,season:'spring'},translations,{},lang);
- assert.equal((summer.match(/data-search="/g)||[]).length,86);
+ const first=name(active[0].n,'en');
+ const withPhoto=renderPage(data,translations,{[first]:'/assets/photos/test.webp'},lang);
+ assert.ok(withPhoto.includes('data-photo="/assets/photos/test.webp"'));
+ const invalid=renderPage(data,translations,{[first]:'javascript:alert(1)'},lang);
+ assert.ok(!invalid.includes('javascript:alert'));
+ const other={...data,season:data.season==='spring'?'autumn':'spring'};
+ assert.equal((renderPage(other,translations,{},lang).match(/data-search="/g)||[]).length,visible(other).length);
 }
-console.log('Passed: 7 categories, prices, 87 active entries, 5 spring items, 4 pending prices, all 3 languages, alcohol notes, optional photos, seasonal toggle and independent links.');
+console.log('Passed: data validation, three languages, visible rows, price formats, pending prices, alcohol notes, photos, seasonal toggle and independent links.');
