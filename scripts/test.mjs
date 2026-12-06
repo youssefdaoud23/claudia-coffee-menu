@@ -30,6 +30,9 @@ for(const lang of ['en','cs','fr']){
  assert.ok(!html.includes('undefined'));
  assert.ok(html.includes('href="/assets/logo.svg"'));
  assert.ok(html.includes('tel:'+data.business.telephone));
+ assert.equal((html.match(/class="instagram-link instagram-(header|footer)"/g)||[]).length,2);
+ assert.equal(html.split('href="'+escape(data.business.instagram)+'"').length-1,2);
+ assert.equal((html.match(/class="instagram-icon"/g)||[]).length,2);
  for(const item of active){assert.ok(html.includes(escape(name(item.n,lang))));if(item.note)assert.ok(html.includes(escape(t[item.note])))}
  assert.ok(html.includes('hreflang="x-default"'));
  assert.equal((html.match(/aria-current="page"/g)||[]).length,1);

@@ -68,3 +68,15 @@ html[lang=cs] .hero h1,html[lang=fr] .hero h1{font-size:clamp(2.4rem,9.5vw,4.7re
 
 /* Safe default offsets on narrow screens even when JS is unavailable. */
 @media(max-width:360px){:root{--sticky-offset:132px;--anchor-offset:203px}}
+
+/* Instagram profile links, with accessible touch targets and local inline SVG. */
+.header-actions{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+.instagram-link{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;text-decoration:none}
+.instagram-icon{width:24px;height:24px;flex:none;display:block}
+.instagram-header{width:44px;min-width:44px;border:1px solid rgba(247,234,214,.32);border-radius:50%;color:var(--cream)}
+.instagram-footer{color:var(--brown3);font-weight:700;padding:0 6px}
+.instagram-footer span{text-decoration:underline;text-underline-offset:3px}
+@media(hover:hover){.instagram-header:hover{background:var(--cream);color:var(--brown)}.instagram-footer:hover{color:var(--brown)}}
+@media(max-width:620px){.header-actions{gap:4px}.instagram-icon{width:22px;height:22px}.instagram-header{width:44px;min-width:44px}}
+@media(max-width:430px){.topbar{flex-wrap:wrap;justify-content:space-between}.header-actions{margin-left:auto}.brand-name{overflow-wrap:normal}}
+@media(max-width:430px){:root{--sticky-offset:132px;--anchor-offset:203px}}
